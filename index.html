@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Click Counter App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .app-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 300px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        .counter-display {
+            font-size: 64px;
+            font-weight: bold;
+            color: #007bff;
+            margin: 20px 0;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            flex: 1;
+        }
+        .btn-decrease { background-color: #dc3545; color: white; }
+        .btn-decrease:hover { background-color: #bd2130; }
+        
+        .btn-reset { background-color: #6c757d; color: white; }
+        .btn-reset:hover { background-color: #5a6268; }
+        
+        .btn-increase { background-color: #28a745; color: white; }
+        .btn-increase:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>Click Counter</h1>
+        <div class="counter-display" id="counter">0</div>
+        
+        <div class="btn-group">
+            <button class="btn-decrease" onclick="changeCounter(-1)">-</button>
+            <button class="btn-reset" onclick="resetCounter()">Reset</button>
+            <button class="btn-increase" onclick="changeCounter(1)">+</button>
+        </div>
+    </div>
+
+    <script>
+        // Store the starting count value
+        let count = 0;
+        const counterElement = document.getElementById('counter');
+
+        // Function to add or subtract from the number
+        function changeCounter(value) {
+            count += value;
+            counterElement.textContent = count;
+        }
+
+        // Function to clear the number back to zero
+        function resetCounter() {
+            count = 0;
+            counterElement.textContent = count;
+        }
+    </script>
+
+</body>
+</html>

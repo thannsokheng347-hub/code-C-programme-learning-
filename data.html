@@ -1,0 +1,45 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+
+int main() {
+    // 1. Define the data you want to display
+    std::string title = "C++ Data Dashboard";
+    std::string userName = "Alex Mercer";
+    int userAge = 28;
+    double score = 95.5;
+
+    // 2. Open an HTML file for writing
+    std::ofstream htmlFile("dashboard.html");
+
+    if (htmlFile.is_open()) {
+        // 3. Write HTML structure and inject C++ data
+        htmlFile << "<!DOCTYPE html>\n";
+        htmlFile << "<html>\n<head>\n";
+        htmlFile << "    <title>" << title << "</title>\n";
+        htmlFile << "    <style>\n";
+        htmlFile << "        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }\n";
+        htmlFile << "        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 400px; }\n";
+        htmlFile << "        h1 { color: #333; }\n";
+        htmlFile << "        .data-item { margin: 10px 0; font-size: 1.1em; }\n";
+        htmlFile << "    </style>\n";
+        htmlFile << "</head>\n<body>\n";
+
+        htmlFile << "    <div class='card'>\n";
+        htmlFile << "        <h1>" << title << "</h1>\n";
+        htmlFile << "        <div class='data-item'><strong>Name:</strong> " << userName << "</div>\n";
+        htmlFile << "        <div class='data-item'><strong>Age:</strong> " << userAge << "</div>\n";
+        htmlFile << "        <div class='data-item'><strong>Performance Score:</strong> " << score << "%</div>\n";
+        htmlFile << "    </div>\n";
+
+        htmlFile << "</body>\n</html>\n";
+
+        // 4. Close the file
+        htmlFile.close();
+        std::cout << "Successfully generated 'dashboard.html'! Open it in any browser." << std::endl;
+    } else {
+        std::cerr << "Error: Could not create the HTML file." << std::endl;
+    }
+
+    return 0;
+}

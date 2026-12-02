@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Explorer App</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #eef5ed; margin: 0; padding: 20px; color: #333; }
+        header { text-align: center; padding: 20px; background-color: #2e7d32; color: white; border-radius: 8px; margin-bottom: 20px; }
+        .container { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .animal-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .animal-card:hover { transform: translateY(-5px); }
+        .animal-info { padding: 25px; }
+        .badge { background-color: #e8f5e9; color: #2e7d32; padding: 5px 10px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }
+        h2 { margin: 10px 0; color: #1b5e20; }
+        p { line-height: 1.5; color: #666; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🐾 Animal Explorer App</h1>
+        <p>Discover amazing facts about wildlife!</p>
+    </header>
+
+    <div class="container">
+        <!-- Animal Card 1 -->
+        <div class="animal-card">
+            <div class="animal-info">
+                <span class="badge">Mammal</span>
+                <h2>African Elephant</h2>
+                <p>The largest land animal on Earth. They are famous for their massive trunks, large ears used to radiate heat, and deep family bonds led by a matriarch.</p>
+            </div>
+        </div>
+
+        <!-- Animal Card 2 -->
+        <div class="animal-card">
+            <div class="animal-info">
+                <span class="badge">Reptile</span>
+                <h2>Sea Turtle</h2>
+                <p>Majestic ocean travelers that have existed for over 100 million years. They travel thousands of miles across oceans to lay eggs on the exact beach where they were born.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

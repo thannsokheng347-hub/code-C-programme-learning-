@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Discovery App</title>
+    <style>
+        /* Base Page Styles */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f5; margin: 0; padding: 20px; text-align: center; }
+        h1 { color: #1e4620; margin-bottom: 5px; }
+        .subtitle { color: #666; margin-bottom: 30px; }
+
+        /* Navigation Buttons */
+        .btn-container { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+        button { background-color: #2e7d32; color: white; border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 25px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button:hover { background-color: #1b5e20; transform: translateY(-2px); }
+        button:active { transform: translateY(0); }
+
+        /* Dynamic Card System */
+        .card { background: white; max-width: 500px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.08); display: none; text-align: left; animation: fadeIn 0.4s ease; }
+        .card img { width: 100%; height: 280px; object-fit: cover; background-color: #ccc; }
+        .card-content { padding: 25px; }
+        .badge { background-color: #e8f5e9; color: #2e7d32; font-weight: bold; font-size: 12px; padding: 4px 12px; border-radius: 12px; text-transform: uppercase; }
+        h2 { margin: 12px 0 8px 0; color: #333; }
+        p { color: #555; line-height: 1.6; margin: 0; }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌿 Animal Discovery App</h1>
+    <p class="subtitle">Select an animal below to explore facts and photographs</p>
+
+    <!-- Buttons -->
+    <div class="btn-container">
+        <button onclick="displayAnimal('lion')">🦁 Lion</button>
+        <button onclick="displayAnimal('elephant')">🐘 Elephant</button>
+        <button onclick="displayAnimal('penguin')">🐧 Penguin</button>
+    </div>
+
+    <!-- The App Display Box -->
+    <div id="displayCard" class="card">
+        <img id="animalImg" src="" alt="Animal Image">
+        <div class="card-content">
+            <span id="animalClass" class="badge">Class</span>
+            <h2 id="animalTitle">Name</h2>
+            <p id="animalDesc">Description goes here...</p>
+        </div>
+    </div>
+
+    <script>
+        // Database of animal data using high-quality Unsplash image URLs
+        const database = {
+            lion: {
+                name: "African Lion",
+                type: "Mammal",
+                img: "https://unsplash.com",
+                fact: "Lions are the only big cats that live in social groups called prides. A pride usually consists of related females, their offspring, and a small group of resident males."
+            },
+            elephant: {
+                name: "Asian Elephant",
+                type: "Mammal",
+                img: "https://unsplash.com",
+                fact: "Elephants are known for their remarkable intelligence and memory. They use their versatile trunks for breathing, smelling, drinking, and grabbing objects."
+            },
+            penguin: {
+                name: "Emperor Penguin",
+                type: "Bird",
+                img: "https://unsplash.com",
+                fact: "Emperor Penguins are the tallest and heaviest of all living penguin species. They live exclusively in Antarctica and can dive deeper than any other bird."
+            }
+        };
+
+        // Logic function to update the screen interface
+        function displayAnimal(key) {
+            const card = document.getElementById('displayCard');
+            const img = document.getElementById('animalImg');
+            const classification = document.getElementById('animalClass');
+            const title = document.getElementById('animalTitle');
+            const desc = document.getElementById('animalDesc');
+
+            // Inject the data into the elements
+            img.src = database[key].img;
+            img.alt = database[key].name;
+            classification.innerText = database[key].type;
+            title.innerText = database[key].name;
+            desc.innerText = database[key].fact;
+
+            // Make the container visible
+            card.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

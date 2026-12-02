@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messi vs Ronaldo - Vote App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+        }
+        .vote-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        h1 {
+            margin-bottom: 5px;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        p.subtitle {
+            color: #e0e0e0;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .vs-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .player-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .player-card:hover .avatar {
+            transform: scale(1.1);
+        }
+        .vs-circle {
+            background-color: #e74c3c;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.8);
+        }
+        .vote-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 85%;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .btn-messi { background-color: #00a8ff; }
+        .btn-messi:hover { background-color: #0097e6; }
+        
+        .btn-ronaldo { background-color: #e1b12c; }
+        .btn-ronaldo:hover { background-color: #f5cd79; }
+
+        .score-display {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .percentage {
+            font-size: 14px;
+            color: #dcdde1;
+            margin-top: 5px;
+        }
+        .total-votes {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 14px;
+            color: #f5f6fa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vote-container">
+        <h1>The GOAT Debate</h1>
+        <p class="subtitle">សូមបោះឆ្នោតជ្រើសរើសស្តេចបាល់ទាត់ក្នុងចិត្តអ្នក!</p>
+        
+        <div class="vs-section">
+            <!-- ផ្នែករបស់ Messi -->
+            <div class="player-card">
+                <div class="avatar">🇦🇷</div>
+                <button class="vote-btn btn-messi" id="messi-btn">L. Messi</button>
+                <div class="score-display" id="messiVotes">0</div>
+                <div class="percentage" id="messiPercent">0%</div>
+            </div>
+
+            <div class="vs-circle">VS</div>
+
+            <!-- ផ្នែករបស់ Ronaldo -->
+            <div class="player-card">
+                <div class="avatar">🇵🇹</div>
+                <button class="vote-btn btn-ronaldo" id="ronaldo-btn">C. Ronaldo</button>
+                <div class="score-display" id="ronaldoVotes">0</div>
+                <div class="percentage" id="ronaldoPercent">0%</div>
+            </div>
+        </div>
+
+        <!-- បង្ហាញចំនួនសរុប -->
+        <div class="total-votes" id="totalDisplay">ការបោះឆ្នោតសរុប៖ 0 សំឡេង</div>
+    </div>
+
+    <!-- ភ្ជាប់ប្រព័ន្ធ Firebase Cloud -->
+    <script type="module">
+        import { initializeApp } from "https://gstatic.com";
+        import { getDatabase, ref, onValue, runTransaction } from "https://gstatic.com";
+
+        // កូដសម្ងាត់គម្រោង coffee21 ផ្ទាល់ខ្លួនរបស់អ្នក
+        const firebaseConfig = {
+            apiKey: "AIzaSyA34UlRzpg-5cCWNsBV3-NiyXH6v-uZ8vQ",
+            authDomain: "://firebaseapp.com",
+            databaseURL: "https://firebaseio.com",
+            projectId: "coffee21-1b03e",
+            storageBucket: "coffee21-1b03e.firebasestorage.app",
+            messagingSenderId: "13040882352",
+            appId: "1:13040882352:web:bf6b931ae70a4a751a2175"
+        };
+
+        // ដំណើរការ Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const votesRef = ref(database, 'votes');
+
+        let messiCount = 0;
+        let ronaldoCount = 0;
+
+        // មុខងារគណនា និងបង្ហាញទិន្នន័យឡើងវិញលើអេក្រង់ភ្លាមៗ
+        function updateUI() {
+            const totalVotes = messiCount + ronaldoCount;
+            document.getElementById('messiVotes').innerText = messiCount;
+            document.getElementById('ronaldoVotes').innerText = ronaldoCount;
+            document.getElementById('totalDisplay').innerText = "ការបោះឆ្នោតសរុប៖ " + totalVotes + " សំឡេង";
+
+            if (totalVotes > 0) {
+                document.getElementById('messiPercent').innerText = ((messiCount / totalVotes) * 100).toFixed(0) + "%";
+                document.getElementById('ronaldoPercent').innerText = ((ronaldoCount / totalVotes) * 100).toFixed(0) + "%";
+            } else {
+                document.getElementById('messiPercent').innerText = "0%";
+                document.getElementById('ronaldoPercent').innerText = "0%";
+            }
+        }
+
+        // អានទិន្នន័យ Real-time ពី Database មកបង្ហាញទូទាំងពិភពលោក
+        onValue(votesRef, (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                messiCount = data.messi || 0;
+                ronaldoCount = data.ronaldo || 0;
+            } else {
+                messiCount = 0;
+                ronaldoCount = 0;
+            }
+            updateUI();
+        });
+
+        // មុខងារពេលចុចប៊ូតុងបោះឆ្នោតឱ្យ Messi
+        document.getElementById("messi-btn").addEventListener("click", () => {
+            const messiVoteRef = ref(database, 'votes/messi');
+            runTransaction(messiVoteRef, (currentVotes) => {
+                return (currentVotes || 0) + 1;
+            });
+        });
+
+        // មុខងារពេលចុចប៊ូតុងបោះឆ្នោតឱ្យ Ronaldo
+        document.getElementById("ronaldo-btn").addEventListener("click", () => {
+            const ronaldoVoteRef = ref(database, 'votes/ronaldo');
+            runTransaction(ronaldoVoteRef, (currentVotes) => {
+                return (currentVotes || 0) + 1;
+            });
+        });
+    </script>
+
+</body>
+</html>
